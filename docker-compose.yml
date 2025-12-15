@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  postgres-cliente:
+    image: postgres:15
+    container_name: postgres-cliente
+    environment:
+      POSTGRES_DB: cliente_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_cliente_data:/var/lib/postgresql/data
+
+  postgres-cuenta:
+    image: postgres:15
+    container_name: postgres-cuenta
+    environment:
+      POSTGRES_DB: cuenta_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_cuenta_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  cliente-service:
+    build: ./cliente-service
+    container_name: cliente-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cliente:5432/cliente_db
+      SPRING_RABBITMQ_HOST: rabbitmq
+    depends_on:
+      - postgres-cliente
+      - rabbitmq
+
+  cuenta-service:
+    build: ./cuenta-service
+    container_name: cuenta-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cuenta:5432/cuenta_db
+      SPRING_RABBITMQ_HOST: rabbitmq
+    depends_on:
+      - postgres-cuenta
+      - rabbitmq
+
+volumes:
+  postgres_cliente_data:
+  postgres_cuenta_data:
+  rabbitmq_data:
