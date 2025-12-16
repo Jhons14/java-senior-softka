@@ -1,25 +1,44 @@
-# Softka Banking Microservices - Technical Test 2023
+# Softka Banking Microservices - Technical Test
 
 ## 📋 Project Overview
 
-Senior-level microservices technical test implementing a banking system with complete CRUD operations, transaction processing, and account management. Built with Spring Boot, PostgreSQL, RabbitMQ, and deployed using Docker containers.
+Senior-level microservices technical test implementing a complete banking system with CRUD operations, transaction processing, account management, and comprehensive reporting. Built with Spring Boot, PostgreSQL, RabbitMQ, and deployed using Docker containers.
 
 ### 🏗 Architecture
 
 **Microservices:**
-- **cliente-service** (Port 8081): Manages Persona and Cliente entities
-- **cuenta-service** (Port 8082): Manages Cuenta and Movimiento entities
+- **cliente-service** (Port 8081): Manages Persona and Cliente entities with reporting capabilities
+- **cuenta-service** (Port 8082): Manages Cuenta and Movimiento entities with transaction processing
 
 **Infrastructure:**
-- **PostgreSQL**: Separate databases for each service
+- **PostgreSQL**: Separate databases (`cliente_db`, `cuenta_db`) for each service
 - **RabbitMQ**: Asynchronous communication between microservices
-- **Docker**: Containerized deployment
+- **Docker**: Complete containerized deployment
+
+## 📋 Requirements
+
+### System Requirements
+- **Docker**: Version 20.10+ 
+- **Docker Compose**: Version 2.0+
+- **Git**: Latest version
+- **Available Ports**: 8081, 8082, 5432, 5672, 15672
+
+### Hardware Requirements
+- **RAM**: Minimum 4GB (8GB recommended)
+- **Storage**: 2GB free space
+- **CPU**: 2 cores minimum
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Docker and Docker Compose installed
-- Git
+```bash
+# Verify Docker installation
+docker --version
+docker-compose --version
+
+# Verify required ports are free
+lsof -i :8081,8082,5432,5672,15672
+```
 
 ### Running the Application
 
@@ -40,16 +59,214 @@ docker-compose ps
 ```
 
 **Services will be available at:**
-- Cliente Service: http://localhost:8081
-- Cuenta Service: http://localhost:8082
-- RabbitMQ Management: http://localhost:15672 (guest/guest)
+- **Cliente Service API**: http://localhost:8081
+- **Cuenta Service API**: http://localhost:8082  
+- **RabbitMQ Management UI**: http://localhost:15672 (guest/guest)
+- **PostgreSQL**: localhost:5432 (postgres/1412)
 
 ### Database Setup
 
 The application automatically:
-- Creates PostgreSQL databases (`cliente_db`, `cuenta_db`)
+- Creates PostgreSQL databases (`cliente_db`, `cuenta_db`)  
 - Initializes schema and sample data from `BaseDatos.sql`
-- Sets up RabbitMQ queues and exchanges
+- Sets up RabbitMQ queues and exchanges for async communication
+
+## 🧪 Testing the APIs
+
+### Sample Data Available
+The system comes pre-loaded with test data:
+
+**Clients:**
+- Jose Lema (CLI001) - ID: 1234567890
+- Marianela Montalvo (CLI002) - ID: 0987654321
+- Juan Osorio (CLI003) - ID: 1122334455
+
+**Accounts:**  
+- 478758 (Savings) - Jose Lema - $2000 initial balance
+- 585545 (Current) - Marianela - $100 initial balance
+- 225487 (Savings) - Juan - $0 initial balance
+
+### 🔗 Complete curl Test Suite
+
+#### 1. Cliente Service Tests (Port 8081)
+
+**List All Clients:**
+```bash
+curl -X GET "http://localhost:8081/clientes"
+```
+
+**Get Client by ID:**
+```bash
+curl -X GET "http://localhost:8081/clientes/1"
+```
+
+**Get Client by ClienteId:**
+```bash
+curl -X GET "http://localhost:8081/clientes/clienteId/CLI001"
+```
+
+**Create New Client:**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Maria Garcia",
+    "genero": "Femenino", 
+    "edad": 28,
+    "identificacion": "9999999999",
+    "direccion": "Av. Principal 123",
+    "telefono": "0991234567",
+    "clienteId": "CLI004",
+    "contrasena": "password123",
+    "estado": true
+  }' \
+  "http://localhost:8081/clientes"
+```
+
+**Update Client:**
+```bash
+curl -X PUT -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Jose Lema Updated",
+    "genero": "Masculino",
+    "edad": 31,
+    "identificacion": "1234567890", 
+    "direccion": "Nueva Direccion 456",
+    "telefono": "0987654321",
+    "clienteId": "CLI001",
+    "contrasena": "newpassword",
+    "estado": true
+  }' \
+  "http://localhost:8081/clientes/1"
+```
+
+#### 2. Account Reports 
+
+**Account Statement (Date Range):**
+```bash
+curl "http://localhost:8081/reportes?clienteId=CLI001&fechaInicio=2022-01-01&fechaFin=2022-12-31"
+```
+
+**Account Statement (Single Date):**
+```bash
+curl "http://localhost:8081/reportes?cliente=CLI001&fecha=2022-02-10"
+```
+
+#### 3. Cuenta Service Tests (Port 8082)
+
+**List All Accounts:**
+```bash
+curl -X GET "http://localhost:8082/cuentas"
+```
+
+**Get Account by ID:**
+```bash
+curl -X GET "http://localhost:8082/cuentas/1"
+```
+
+**Get Account by Number:**
+```bash
+curl -X GET "http://localhost:8082/cuentas/numero/478758"
+```
+
+**Get Accounts by Client:**
+```bash
+curl -X GET "http://localhost:8082/cuentas/cliente/CLI001"
+```
+
+**Create New Account:**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "numeroCuenta": "123456789",
+    "tipoCuenta": "Ahorro",
+    "saldoInicial": 1000.00,
+    "estado": true,
+    "clienteId": "CLI001"
+  }' \
+  "http://localhost:8082/cuentas"
+```
+
+#### 4. Transaction Tests (Movimientos)
+
+**List All Transactions:**
+```bash
+curl -X GET "http://localhost:8082/movimientos"
+```
+
+**Get Transaction by ID:**
+```bash
+curl -X GET "http://localhost:8082/movimientos/1"
+```
+
+**Get Transactions by Account:**
+```bash
+curl -X GET "http://localhost:8082/movimientos/cuenta/1"
+```
+
+**Create Deposit Transaction:**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "tipoMovimiento": "Deposito",
+    "valor": 500.00,
+    "cuenta": {"id": 1}
+  }' \
+  "http://localhost:8082/movimientos"
+```
+
+**Create Withdrawal Transaction:**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "tipoMovimiento": "Retiro", 
+    "valor": -200.00,
+    "cuenta": {"id": 1}
+  }' \
+  "http://localhost:8082/movimientos"
+```
+
+**Test Insufficient Funds (Should Fail):**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "tipoMovimiento": "Retiro",
+    "valor": -10000.00,
+    "cuenta": {"id": 1}
+  }' \
+  "http://localhost:8082/movimientos"
+```
+
+### 5. Error Handling Tests
+
+**Non-existent Client:**
+```bash
+curl -X GET "http://localhost:8081/clientes/999"
+# Expected: {"message":"Cliente con ID 999 no encontrado"}
+```
+
+**Non-existent Account:**
+```bash
+curl -X GET "http://localhost:8082/cuentas/999" 
+# Expected: {"message":"Cuenta con ID 999 no encontrada"}
+```
+
+**Non-existent Transaction:**
+```bash
+curl -X GET "http://localhost:8082/movimientos/999"
+# Expected: {"message":"Movimiento con ID 999 no encontrado"}
+```
+
+**Transaction with Invalid Account:**
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{
+    "tipoMovimiento": "Deposito",
+    "valor": 100.00,
+    "cuenta": {"id": 999}
+  }' \
+  "http://localhost:8082/movimientos"
+# Expected: {"message":"Cuenta no encontrada con ID: 999"}
+```
 
 ## 📖 API Documentation
 
@@ -234,7 +451,7 @@ docker-compose logs cuenta-service
 
 ### Verify Database Connection
 ```bash
-docker exec postgres-global66 psql -U postgres -c "\l"
+docker exec postgres-softka psql -U postgres -c "\l"
 ```
 
 ### Reset Environment
