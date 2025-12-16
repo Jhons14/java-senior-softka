@@ -14,6 +14,7 @@ class CuentaServiceApplicationTests {
 
     @Test
     void applicationStarts() {
+        System.setProperty("spring.profiles.active", "test");
         CuentaServiceApplication.main(new String[]{});
     }
 }
