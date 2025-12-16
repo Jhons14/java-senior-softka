@@ -1,0 +1,5 @@
+com/global66/cliente/entity/Persona.class
+com/global66/cliente/repository/ClienteRepository.class
+com/global66/cliente/repository/PersonaRepository.class
+com/global66/cliente/entity/Cliente.class
+com/global66/cliente/ClienteServiceApplication.class

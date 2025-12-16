@@ -14,6 +14,7 @@ class ClienteServiceApplicationTests {
 
     @Test
     void applicationStarts() {
+        System.setProperty("spring.profiles.active", "test");
         ClienteServiceApplication.main(new String[]{});
     }
 }
