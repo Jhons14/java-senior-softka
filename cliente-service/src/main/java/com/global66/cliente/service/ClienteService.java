@@ -15,6 +15,9 @@ public class ClienteService {
 
     @Autowired
     private ClienteRepository clienteRepository;
+    
+    @Autowired
+    private ClienteEventPublisher eventPublisher;
 
     public List<Cliente> findAll() {
         return clienteRepository.findAll();
@@ -35,7 +38,9 @@ public class ClienteService {
         if (clienteRepository.existsByIdentificacion(cliente.getIdentificacion())) {
             throw new RuntimeException("Ya existe una persona con la identificación: " + cliente.getIdentificacion());
         }
-        return clienteRepository.save(cliente);
+        Cliente savedCliente = clienteRepository.save(cliente);
+        eventPublisher.publishClienteCreated(savedCliente);
+        return savedCliente;
     }
 
     public Cliente update(Long id, Cliente cliente) {
@@ -66,14 +71,19 @@ public class ClienteService {
         clienteToUpdate.setContrasena(cliente.getContrasena());
         clienteToUpdate.setEstado(cliente.getEstado());
 
-        return clienteRepository.save(clienteToUpdate);
+        Cliente updatedCliente = clienteRepository.save(clienteToUpdate);
+        eventPublisher.publishClienteUpdated(updatedCliente);
+        return updatedCliente;
     }
 
     public void deleteById(Long id) {
-        if (!clienteRepository.existsById(id)) {
+        Optional<Cliente> clienteOpt = clienteRepository.findById(id);
+        if (clienteOpt.isEmpty()) {
             throw new RuntimeException("Cliente no encontrado con ID: " + id);
         }
+        Cliente cliente = clienteOpt.get();
         clienteRepository.deleteById(id);
+        eventPublisher.publishClienteDeleted(cliente);
     }
 
     public List<Cliente> findByEstado(Boolean estado) {
