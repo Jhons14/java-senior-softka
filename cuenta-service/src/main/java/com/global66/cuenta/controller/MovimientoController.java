@@ -34,13 +34,18 @@ public class MovimientoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Movimiento> getMovimientoById(@PathVariable Long id) {
+    public ResponseEntity<Object> getMovimientoById(@PathVariable Long id) {
         try {
             Optional<Movimiento> movimiento = movimientoService.findById(id);
-            return movimiento.map(ResponseEntity::ok)
-                            .orElse(ResponseEntity.notFound().build());
+            if (movimiento.isPresent()) {
+                return ResponseEntity.ok(movimiento.get());
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ErrorResponse("Movimiento con ID " + id + " no encontrado"));
+            }
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("Error interno del servidor"));
         }
     }
 

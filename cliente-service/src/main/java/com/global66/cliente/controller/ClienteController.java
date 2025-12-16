@@ -29,24 +29,34 @@ public class ClienteController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Cliente> getClienteById(@PathVariable Long id) {
+    public ResponseEntity<Object> getClienteById(@PathVariable Long id) {
         try {
             Optional<Cliente> cliente = clienteService.findById(id);
-            return cliente.map(ResponseEntity::ok)
-                          .orElse(ResponseEntity.notFound().build());
+            if (cliente.isPresent()) {
+                return ResponseEntity.ok(cliente.get());
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ErrorResponse("Cliente con ID " + id + " no encontrado"));
+            }
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("Error interno del servidor"));
         }
     }
 
     @GetMapping("/clienteId/{clienteId}")
-    public ResponseEntity<Cliente> getClienteByClienteId(@PathVariable String clienteId) {
+    public ResponseEntity<Object> getClienteByClienteId(@PathVariable String clienteId) {
         try {
             Optional<Cliente> cliente = clienteService.findByClienteId(clienteId);
-            return cliente.map(ResponseEntity::ok)
-                          .orElse(ResponseEntity.notFound().build());
+            if (cliente.isPresent()) {
+                return ResponseEntity.ok(cliente.get());
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ErrorResponse("Cliente con clienteId '" + clienteId + "' no encontrado"));
+            }
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("Error interno del servidor"));
         }
     }
 
