@@ -1,5 +1,13 @@
 /mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/entity/Persona.java
-/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/entity/Cliente.java
-/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/ClienteServiceApplication.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/controller/ReporteController.java
 /mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/repository/PersonaRepository.java
 /mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/repository/ClienteRepository.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/dto/ClienteEventDTO.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/service/ClienteEventPublisher.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/service/ReporteService.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/entity/Cliente.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/dto/ReporteEstadoCuentaDTO.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/ClienteServiceApplication.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/controller/ClienteController.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/config/RabbitConfig.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-global66/cliente-service/src/main/java/com/global66/cliente/service/ClienteService.java

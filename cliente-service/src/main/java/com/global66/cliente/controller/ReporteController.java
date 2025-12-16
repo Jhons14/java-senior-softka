@@ -26,12 +26,12 @@ public class ReporteController {
         
         return reporteService.generarEstadoCuenta(cliente, fechaInicio, fechaFin)
             .map(reporte -> ResponseEntity.ok((Object) reporte))
-            .onErrorReturn(error -> {
+            .onErrorResume(error -> {
                 if (error.getMessage().contains("Cliente no encontrado")) {
-                    return ResponseEntity.notFound().build();
+                    return Mono.just(ResponseEntity.notFound().build());
                 }
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                                   .body(new ErrorResponse("Error interno del servidor"));
+                return Mono.just(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                                   .body(new ErrorResponse("Error interno del servidor")));
             });
     }
 

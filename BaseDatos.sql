@@ -4,12 +4,10 @@
 -- =======================================================================================
 
 -- =======================================================================================
--- DATABASE CREATION
+-- DATABASE CREATION (handled by 01-create-databases.sql)
 -- =======================================================================================
 
--- Create databases
-CREATE DATABASE cliente_db;
-CREATE DATABASE cuenta_db;
+-- Databases already created by initialization script
 
 -- =======================================================================================
 -- CLIENTE SERVICE SCHEMA (cliente_db)

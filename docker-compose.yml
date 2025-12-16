@@ -12,7 +12,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/BaseDatos.sql
+      - ./create-databases.sql:/docker-entrypoint-initdb.d/01-create-databases.sql
+      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/02-BaseDatos.sql
 
   rabbitmq:
     image: rabbitmq:3-management

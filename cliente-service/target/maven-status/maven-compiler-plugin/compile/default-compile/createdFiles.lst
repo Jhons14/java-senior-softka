@@ -1,5 +1,17 @@
 com/global66/cliente/entity/Persona.class
 com/global66/cliente/repository/ClienteRepository.class
 com/global66/cliente/repository/PersonaRepository.class
+com/global66/cliente/config/RabbitConfig.class
+com/global66/cliente/dto/ClienteEventDTO.class
+com/global66/cliente/controller/ClienteController.class
+com/global66/cliente/controller/ReporteController.class
+com/global66/cliente/dto/ReporteEstadoCuentaDTO.class
 com/global66/cliente/entity/Cliente.class
+com/global66/cliente/controller/ClienteController$ErrorResponse.class
+com/global66/cliente/controller/ReporteController$ErrorResponse.class
+com/global66/cliente/dto/ReporteEstadoCuentaDTO$CuentaReporte.class
+com/global66/cliente/service/ClienteService.class
+com/global66/cliente/service/ReporteService.class
 com/global66/cliente/ClienteServiceApplication.class
+com/global66/cliente/service/ClienteEventPublisher.class
+com/global66/cliente/dto/ReporteEstadoCuentaDTO$MovimientoReporte.class
