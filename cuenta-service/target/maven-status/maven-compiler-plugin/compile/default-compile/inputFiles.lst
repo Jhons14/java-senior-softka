@@ -1,5 +1,12 @@
-C:\Users\tiven\Documents\dev\technical_tests\java-senior-global66\cuenta-service\src\main\java\com\global66\cuenta\entity\Cuenta.java
-C:\Users\tiven\Documents\dev\technical_tests\java-senior-global66\cuenta-service\src\main\java\com\global66\cuenta\entity\Movimiento.java
-C:\Users\tiven\Documents\dev\technical_tests\java-senior-global66\cuenta-service\src\main\java\com\global66\cuenta\repository\MovimientoRepository.java
-C:\Users\tiven\Documents\dev\technical_tests\java-senior-global66\cuenta-service\src\main\java\com\global66\cuenta\CuentaServiceApplication.java
-C:\Users\tiven\Documents\dev\technical_tests\java-senior-global66\cuenta-service\src\main\java\com\global66\cuenta\repository\CuentaRepository.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/entity/Cuenta.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/entity/Movimiento.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/config/RabbitConfig.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/controller/MovimientoController.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/repository/MovimientoRepository.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/CuentaServiceApplication.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/controller/CuentaController.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/repository/CuentaRepository.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/dto/ClienteEventDTO.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/service/CuentaService.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/service/ClienteEventConsumer.java
+/mnt/c/Users/tiven/Documents/dev/technical_tests/java-senior-softka/cuenta-service/src/main/java/com/global66/cuenta/service/MovimientoService.java

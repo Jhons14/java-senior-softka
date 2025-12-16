@@ -1,5 +1,7 @@
 package com.global66.cuenta.controller;
 
+import com.global66.cuenta.dto.MovimientoCreateDTO;
+import com.global66.cuenta.entity.Cuenta;
 import com.global66.cuenta.entity.Movimiento;
 import com.global66.cuenta.service.MovimientoService;
 import jakarta.validation.Valid;
@@ -66,8 +68,18 @@ public class MovimientoController {
     }
 
     @PostMapping
-    public ResponseEntity<Object> createMovimiento(@Valid @RequestBody Movimiento movimiento) {
+    public ResponseEntity<Object> createMovimiento(@Valid @RequestBody MovimientoCreateDTO movimientoDTO) {
         try {
+            // Convert DTO to entity
+            Movimiento movimiento = new Movimiento();
+            movimiento.setFecha(movimientoDTO.getFecha());
+            movimiento.setTipoMovimiento(movimientoDTO.getTipoMovimiento());
+            movimiento.setValor(movimientoDTO.getValor());
+            
+            Cuenta cuenta = new Cuenta();
+            cuenta.setId(movimientoDTO.getCuenta().getId());
+            movimiento.setCuenta(cuenta);
+            
             Movimiento savedMovimiento = movimientoService.save(movimiento);
             return ResponseEntity.status(HttpStatus.CREATED).body(savedMovimiento);
         } catch (RuntimeException e) {

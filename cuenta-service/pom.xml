@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.global66</groupId>
+    <groupId>com.softka</groupId>
     <artifactId>cuenta-service</artifactId>
     <version>1.0.0</version>
     <name>cuenta-service</name>

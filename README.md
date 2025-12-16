@@ -1,4 +1,4 @@
-# Global66 Banking Microservices - Technical Test 2023
+# Softka Banking Microservices - Technical Test 2023
 
 ## 📋 Project Overview
 
@@ -26,7 +26,7 @@ Senior-level microservices technical test implementing a banking system with com
 1. **Clone the repository:**
 ```bash
 git clone <repository-url>
-cd java-senior-global66
+cd java-senior-softka
 ```
 
 2. **Start all services:**

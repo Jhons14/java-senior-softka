@@ -72,11 +72,17 @@ public class MovimientoService {
             movimiento.setFecha(LocalDateTime.now());
         }
 
-        if (movimiento.getCuenta() == null) {
+        if (movimiento.getCuenta() == null || movimiento.getCuenta().getId() == null) {
             throw new RuntimeException("Cuenta es requerida para el movimiento");
         }
 
-        Cuenta cuenta = movimiento.getCuenta();
+        // Fetch the complete account from database
+        Optional<Cuenta> cuentaOpt = cuentaRepository.findById(movimiento.getCuenta().getId());
+        if (cuentaOpt.isEmpty()) {
+            throw new RuntimeException("Cuenta no encontrada con ID: " + movimiento.getCuenta().getId());
+        }
+
+        Cuenta cuenta = cuentaOpt.get();
         if (!cuenta.getEstado()) {
             throw new RuntimeException("La cuenta está inactiva");
         }
@@ -89,6 +95,7 @@ public class MovimientoService {
         }
 
         movimiento.setSaldo(nuevoSaldo);
+        movimiento.setCuenta(cuenta); // Use the complete fetched account
         return movimientoRepository.save(movimiento);
     }
 

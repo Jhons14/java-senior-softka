@@ -1,5 +1,6 @@
 package com.global66.cuenta.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -39,6 +40,7 @@ public class Cuenta {
     private String clienteId;
 
     @OneToMany(mappedBy = "cuenta", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonManagedReference
     private List<Movimiento> movimientos = new ArrayList<>();
 
     public Cuenta() {}

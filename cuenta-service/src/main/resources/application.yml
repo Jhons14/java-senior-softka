@@ -28,5 +28,5 @@ server:
 
 logging:
   level:
-    com.global66: DEBUG
+    com.softka: DEBUG
     org.hibernate.SQL: DEBUG
