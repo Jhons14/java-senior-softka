@@ -1,29 +1,18 @@
 version: '3.8'
 
 services:
-  postgres-cliente:
+  postgres:
     image: postgres:15
-    container_name: postgres-cliente
+    container_name: postgres-global66
     environment:
-      POSTGRES_DB: cliente_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: 1412
+      POSTGRES_DB: postgres
     ports:
-      - "5433:5432"
+      - "5432:5432"
     volumes:
-      - postgres_cliente_data:/var/lib/postgresql/data
-
-  postgres-cuenta:
-    image: postgres:15
-    container_name: postgres-cuenta
-    environment:
-      POSTGRES_DB: cuenta_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-    ports:
-      - "5434:5432"
-    volumes:
-      - postgres_cuenta_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
+      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/BaseDatos.sql
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -43,10 +32,11 @@ services:
     ports:
       - "8081:8081"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cliente:5432/cliente_db
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cliente_db
+      SPRING_DATASOURCE_PASSWORD: 1412
       SPRING_RABBITMQ_HOST: rabbitmq
     depends_on:
-      - postgres-cliente
+      - postgres
       - rabbitmq
 
   cuenta-service:
@@ -55,13 +45,13 @@ services:
     ports:
       - "8082:8082"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cuenta:5432/cuenta_db
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cuenta_db
+      SPRING_DATASOURCE_PASSWORD: 1412
       SPRING_RABBITMQ_HOST: rabbitmq
     depends_on:
-      - postgres-cuenta
+      - postgres
       - rabbitmq
 
 volumes:
-  postgres_cliente_data:
-  postgres_cuenta_data:
+  postgres_data:
   rabbitmq_data:
